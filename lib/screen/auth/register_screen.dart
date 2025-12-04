@@ -83,8 +83,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         },
         child: Stack(
           children: [
-            SvgPicture.asset("assets/images/auth_bg.svg", fit: BoxFit.cover),
-        
+            SvgPicture.asset("assets/images/auth-assets1.svg", fit: BoxFit.cover),
             Align(
               alignment: Alignment.center,
               child: Container(

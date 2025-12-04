@@ -23,7 +23,9 @@ class AuthRepository {
       );
 
       final dataResponse = response.data;
+      print(dataResponse);
       final dataUser = dataResponse['user'];
+
 
       return {'dataUser': Student.fromJson(dataUser)};
     } catch (e) {

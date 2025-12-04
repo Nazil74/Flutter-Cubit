@@ -11,13 +11,13 @@ class UserModel {
     required this.email,
   });
 
-  //methor untuk mengubah data json menjadi object dari class UserModel
-  factory UserModel.fromJson(Map<String, dynamic> json) {
-    return UserModel(
-      id: json['id'],
-      name: json['name'],
-      username: json['username'],
-      email: json['email'],
-    );
-  }
+// user_model.dart (Perbaikan 2: Memberikan nilai default)
+factory UserModel.fromJson(Map<String, dynamic> json) {
+ return UserModel(
+id: json['id'] as int? ?? 0, // Misal default 0 jika null
+name: json['name'] as String? ?? '', // JIKA NULL, ganti dengan ''
+username: json['username'] as String? ?? '', // JIKA NULL, ganti dengan ''
+email: json['email'] as String? ?? '', // JIKA NULL, ganti dengan ''
+);
+}
 }

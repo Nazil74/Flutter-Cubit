@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Student {
 
- String get nis; String get nama; String get kelas; String? get profileImageUrl;
+ String get id; String get nama; String get password; String? get profileImageUrl;
 /// Create a copy of Student
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $StudentCopyWith<Student> get copyWith => _$StudentCopyWithImpl<Student>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Student&&(identical(other.nis, nis) || other.nis == nis)&&(identical(other.nama, nama) || other.nama == nama)&&(identical(other.kelas, kelas) || other.kelas == kelas)&&(identical(other.profileImageUrl, profileImageUrl) || other.profileImageUrl == profileImageUrl));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Student&&(identical(other.id, id) || other.id == id)&&(identical(other.nama, nama) || other.nama == nama)&&(identical(other.password, password) || other.password == password)&&(identical(other.profileImageUrl, profileImageUrl) || other.profileImageUrl == profileImageUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,nis,nama,kelas,profileImageUrl);
+int get hashCode => Object.hash(runtimeType,id,nama,password,profileImageUrl);
 
 @override
 String toString() {
-  return 'Student(nis: $nis, nama: $nama, kelas: $kelas, profileImageUrl: $profileImageUrl)';
+  return 'Student(id: $id, nama: $nama, password: $password, profileImageUrl: $profileImageUrl)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $StudentCopyWith<$Res>  {
   factory $StudentCopyWith(Student value, $Res Function(Student) _then) = _$StudentCopyWithImpl;
 @useResult
 $Res call({
- String nis, String nama, String kelas, String? profileImageUrl
+ String id, String nama, String password, String? profileImageUrl
 });
 
 
@@ -65,11 +65,11 @@ class _$StudentCopyWithImpl<$Res>
 
 /// Create a copy of Student
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? nis = null,Object? nama = null,Object? kelas = null,Object? profileImageUrl = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? nama = null,Object? password = null,Object? profileImageUrl = freezed,}) {
   return _then(_self.copyWith(
-nis: null == nis ? _self.nis : nis // ignore: cast_nullable_to_non_nullable
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,nama: null == nama ? _self.nama : nama // ignore: cast_nullable_to_non_nullable
-as String,kelas: null == kelas ? _self.kelas : kelas // ignore: cast_nullable_to_non_nullable
+as String,password: null == password ? _self.password : password // ignore: cast_nullable_to_non_nullable
 as String,profileImageUrl: freezed == profileImageUrl ? _self.profileImageUrl : profileImageUrl // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
@@ -156,10 +156,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String nis,  String nama,  String kelas,  String? profileImageUrl)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String nama,  String password,  String? profileImageUrl)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Student() when $default != null:
-return $default(_that.nis,_that.nama,_that.kelas,_that.profileImageUrl);case _:
+return $default(_that.id,_that.nama,_that.password,_that.profileImageUrl);case _:
   return orElse();
 
 }
@@ -177,10 +177,10 @@ return $default(_that.nis,_that.nama,_that.kelas,_that.profileImageUrl);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String nis,  String nama,  String kelas,  String? profileImageUrl)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String nama,  String password,  String? profileImageUrl)  $default,) {final _that = this;
 switch (_that) {
 case _Student():
-return $default(_that.nis,_that.nama,_that.kelas,_that.profileImageUrl);case _:
+return $default(_that.id,_that.nama,_that.password,_that.profileImageUrl);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -197,10 +197,10 @@ return $default(_that.nis,_that.nama,_that.kelas,_that.profileImageUrl);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String nis,  String nama,  String kelas,  String? profileImageUrl)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String nama,  String password,  String? profileImageUrl)?  $default,) {final _that = this;
 switch (_that) {
 case _Student() when $default != null:
-return $default(_that.nis,_that.nama,_that.kelas,_that.profileImageUrl);case _:
+return $default(_that.id,_that.nama,_that.password,_that.profileImageUrl);case _:
   return null;
 
 }
@@ -212,12 +212,12 @@ return $default(_that.nis,_that.nama,_that.kelas,_that.profileImageUrl);case _:
 @JsonSerializable()
 
 class _Student implements Student {
-  const _Student({required this.nis, required this.nama, required this.kelas, this.profileImageUrl});
+  const _Student({required this.id, required this.nama, required this.password, this.profileImageUrl});
   factory _Student.fromJson(Map<String, dynamic> json) => _$StudentFromJson(json);
 
-@override final  String nis;
+@override final  String id;
 @override final  String nama;
-@override final  String kelas;
+@override final  String password;
 @override final  String? profileImageUrl;
 
 /// Create a copy of Student
@@ -233,16 +233,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Student&&(identical(other.nis, nis) || other.nis == nis)&&(identical(other.nama, nama) || other.nama == nama)&&(identical(other.kelas, kelas) || other.kelas == kelas)&&(identical(other.profileImageUrl, profileImageUrl) || other.profileImageUrl == profileImageUrl));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Student&&(identical(other.id, id) || other.id == id)&&(identical(other.nama, nama) || other.nama == nama)&&(identical(other.password, password) || other.password == password)&&(identical(other.profileImageUrl, profileImageUrl) || other.profileImageUrl == profileImageUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,nis,nama,kelas,profileImageUrl);
+int get hashCode => Object.hash(runtimeType,id,nama,password,profileImageUrl);
 
 @override
 String toString() {
-  return 'Student(nis: $nis, nama: $nama, kelas: $kelas, profileImageUrl: $profileImageUrl)';
+  return 'Student(id: $id, nama: $nama, password: $password, profileImageUrl: $profileImageUrl)';
 }
 
 
@@ -253,7 +253,7 @@ abstract mixin class _$StudentCopyWith<$Res> implements $StudentCopyWith<$Res> {
   factory _$StudentCopyWith(_Student value, $Res Function(_Student) _then) = __$StudentCopyWithImpl;
 @override @useResult
 $Res call({
- String nis, String nama, String kelas, String? profileImageUrl
+ String id, String nama, String password, String? profileImageUrl
 });
 
 
@@ -270,11 +270,11 @@ class __$StudentCopyWithImpl<$Res>
 
 /// Create a copy of Student
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? nis = null,Object? nama = null,Object? kelas = null,Object? profileImageUrl = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? nama = null,Object? password = null,Object? profileImageUrl = freezed,}) {
   return _then(_Student(
-nis: null == nis ? _self.nis : nis // ignore: cast_nullable_to_non_nullable
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,nama: null == nama ? _self.nama : nama // ignore: cast_nullable_to_non_nullable
-as String,kelas: null == kelas ? _self.kelas : kelas // ignore: cast_nullable_to_non_nullable
+as String,password: null == password ? _self.password : password // ignore: cast_nullable_to_non_nullable
 as String,profileImageUrl: freezed == profileImageUrl ? _self.profileImageUrl : profileImageUrl // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
